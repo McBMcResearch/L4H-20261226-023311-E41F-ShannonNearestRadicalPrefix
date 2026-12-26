@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "15e5411069e67c0d37f9c88d50290fa3a070030c07ee8414f8d801ace81d0a90",
-      "source": {
-        "revision": "21bee17a612056f8569f532cc283c01a45f31330",
-        "path": "README.md",
-        "sha256": "38a1c32f4681f97e88998b91630bfb17dbd65ee9e8decc852036c57875209aa1",
-        "authors": [
-          "Scott R. Shannon"
-        ],
-        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines two through five, the sixty six initial terms and their rule.",
-        "prior_credit": "Scott R. Shannon gave the initial terms and supplied the longer table."
-      },
       "reading": {
         "en": {
           "statement": "The first $66$ terms of Shannon’s sequence choosing the nearest unused value with a common factor and a new radical of the adjacent product are\n\n$1, 2, 6, 10, 8, 14, 12, 22, 20, 26, 24$  \n$34, 32, 38, 36, 46, 44, 42, 40, 35, 25, 15$  \n$21, 27, 33, 30, 39, 45, 51, 57, 60, 58, 56$  \n$52, 62, 64, 74, 72, 82, 80, 76, 78, 84, 86$  \n$88, 94, 92, 90, 93, 96, 87, 81, 69, 66, 68$  \n$70, 65, 55, 75, 95, 85, 100, 102, 104, 106, 108$",
@@ -35,7 +23,43 @@
           "title": "香农相邻乘积根基互异的就近选数数列初始项",
           "value": "这些初始项区分了就近选数与选取最小合格数的规则，也包含距离相等时的取舍。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The first two positions are seeds. The final term is included.",
+        "correspondence": {
+          "conclusion": "A valid prefix realizes the entire list in the given order.",
+          "correspondence": "Positions in the list start at zero. One is added before reading each sequence term.",
+          "definitions": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+          "hypotheses": "Start with $a(1)=1$ and $a(2)=2$. Write $\\operatorname{rad}(t)$ for the product of the distinct prime divisors of $t$. At step $n\\ge3$ put $u=a(n-1)$. Among unused positive integers $x$ with $\\gcd(x,u)>1$ and\n$$\\operatorname{rad}(xu)\\ne\\operatorname{rad}(a(j)a(j+1))\\quad(1\\le j\\le n-2),$$\nchoose one minimizing $|x-u|$. In a tie choose the smaller integer.",
+          "reviewer": "site-review-jVL2PqS1Lz9SjxPweDT-XoftaYTBPzuSYE5HeOv_Q0g",
+          "scope": "The first two positions are seeds. The final term is included.",
+          "source_statement": "The first $66$ terms of Shannon’s sequence choosing the nearest unused value with a common factor and a new radical of the adjacent product are\n\n$1, 2, 6, 10, 8, 14, 12, 22, 20, 26, 24$  \n$34, 32, 38, 36, 46, 44, 42, 40, 35, 25, 15$  \n$21, 27, 33, 30, 39, 45, 51, 57, 60, 58, 56$  \n$52, 62, 64, 74, 72, 82, 80, 76, 78, 84, 86$  \n$88, 94, 92, 90, 93, 96, 87, 81, 69, 66, 68$  \n$70, 65, 55, 75, 95, 85, 100, 102, 104, 106, 108$"
+        },
+        "dependencies": "Positive integers, prime factors, finite products, greatest common divisors, natural distance and lists.",
+        "domains": "Positive indices and values. A candidate is unused, shares a nontrivial factor with the preceding value and introduces a new product radical. Distance from the preceding value is minimized before the candidate itself.",
+        "evidence": {
+          "audit_sha256": "991466bc7131960effdac09150e4a83ad353fd609715c14e783e82a489d65622",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9345a60bce8903d8db2d9e6539be6aaae3f3acde3ae322c0320b11cbbce11fbd"
+        },
+        "nonvacuity": "A fresh prime larger than all values in the prefix times the preceding term gives an eligible candidate. Its new prime divisor distinguishes its product radical. The previous value is at least two after the seeds. The finite prefix predicate fixes the smaller value in each tie.",
+        "preparer": "site-publication-21bee17a612056f8569f532cc283c01a45f31330",
+        "reviewer": "site-review-jVL2PqS1Lz9SjxPweDT-XoftaYTBPzuSYE5HeOv_Q0g",
+        "source_sha256": "38a1c32f4681f97e88998b91630bfb17dbd65ee9e8decc852036c57875209aa1",
+        "target_digest": "15e5411069e67c0d37f9c88d50290fa3a070030c07ee8414f8d801ace81d0a90"
+      },
+      "source": {
+        "authors": [
+          "Scott R. Shannon"
+        ],
+        "locator": "Scott R. Shannon, OEIS A394421, revision eight, lines two through five, the sixty six initial terms and their rule.",
+        "path": "README.md",
+        "prior_credit": "Scott R. Shannon gave the initial terms and supplied the longer table.",
+        "revision": "21bee17a612056f8569f532cc283c01a45f31330",
+        "sha256": "38a1c32f4681f97e88998b91630bfb17dbd65ee9e8decc852036c57875209aa1"
+      },
+      "state": "ready",
+      "target_digest": "15e5411069e67c0d37f9c88d50290fa3a070030c07ee8414f8d801ace81d0a90"
     }
   }
 }
